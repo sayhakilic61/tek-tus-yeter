@@ -1,0 +1,28 @@
+/* Işıklı pano: mavi zemin sönük lambalar, yanan satır bembeyaz, yanan hücre turuncu. */
+:root { --bg: #14308a; --cell: #2346b4; --ink: #fff; --soft: #cdd8ff; --lit: #fff; --hot: #ff6a1a; --dark: #0b1a4d; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; } [hidden] { display: none !important; }
+body { margin: 0; -webkit-tap-highlight-color: transparent; background: var(--bg); color: var(--ink); font: 17px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+header, main { max-width: 1160px; margin: 0 auto; padding: 0 16px; } header { padding-top: clamp(20px, 4vw, 44px); }
+h1 { font-size: clamp(2.5rem, 9vw, 5.6rem); line-height: .95; letter-spacing: -.045em; font-weight: 850; margin: 0 0 12px; }
+header p { font-size: clamp(1.05rem, 2.4vw, 1.35rem); max-width: 36em; margin: 0 0 20px; } h2 { font-size: 1.6rem; letter-spacing: -.02em; line-height: 1.15; margin: 0 0 12px; }
+#stage { display: flex; flex-direction: column; gap: 8px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+#line { background: var(--dark); border-radius: 12px; padding: 10px 16px; min-height: 92px; } #line p { margin: 0; overflow-wrap: anywhere; }
+#text { font-size: clamp(1.6rem, 5.5vw, 2.9rem); font-weight: 750; line-height: 1.15; min-height: 1.15em; } #text::after { content: ""; display: inline-block; width: .08em; height: .95em; margin-left: .06em; vertical-align: -.12em; background: var(--hot); }
+#said { color: var(--soft); min-height: 1.5em; } #text:empty { min-height: 0; font-size: 1rem; } #text:empty + #said { color: #fff; font-size: clamp(1.4rem, 5vw, 2.6rem); font-weight: 750; line-height: 1.15; }
+#board { display: flex; flex-direction: column; gap: 5px; }
+.row { display: flex; gap: 5px; padding: 4px; border-radius: 12px; }
+.cell { flex: 0 0 auto; width: calc((100% - 35px) / 8); min-height: 48px; display: grid; place-items: center; padding: 2px 4px; border-radius: 8px; background: var(--cell); font-size: clamp(1.25rem, 4.6vw, 1.9rem); font-weight: 750; line-height: 1.1; text-align: center; }
+.cell.wide { flex: 1 1 0; width: auto; font-size: clamp(.95rem, 3.6vw, 1.5rem); overflow-wrap: anywhere; } .cell.small { font-size: clamp(.68rem, 2.6vw, 1.1rem); }
+.row.on { background: var(--lit); } .row.on .cell { background: #fff; color: var(--dark); } .row .cell.on { background: var(--hot); color: #1a0800; }
+#stage.flash { outline: 400px solid #fff; outline-offset: -400px; }
+.bar { display: flex; gap: 12px; align-items: center; justify-content: space-between; } #hint { margin: 0; color: var(--soft); }
+button { font: inherit; font-weight: 750; min-height: 48px; padding: 8px 18px; border: 2px solid #fff; border-radius: 10px; background: transparent; color: #fff; cursor: pointer; } #go { flex: none; background: #fff; color: var(--dark); min-width: 130px; }
+:focus-visible { outline: 4px solid var(--hot); outline-offset: 3px; }
+/* Çalışırken yalnız pano görünür: her yer düğmedir */
+.run header, .run .how, .run .set, .run .limit { display: none; } .run main { max-width: none; padding: 10px; } .run #stage { min-height: calc(100dvh - 20px); cursor: pointer; }
+.run #board { flex: 1; } .run .row { flex: 1 1 0; } .run #go { background: transparent; color: #fff; min-width: 0; }
+.how, .set, .limit { margin-top: 56px; } .how ol { list-style: none; margin: 0 0 16px; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px 32px; } .how li { border-top: 3px solid var(--hot); padding-top: 10px; } .how li b { display: block; font-size: 1.15rem; } .how p, .limit p { max-width: 46em; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 20px 40px; margin-bottom: 20px; } label { font-weight: 700; display: block; } .cols p { color: var(--soft); margin: 6px 0 12px; }
+input[type=range] { width: 100%; height: 44px; accent-color: var(--hot); } .ck { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; font-weight: 500; } .ck input { width: 26px; height: 26px; flex: none; margin: 0; accent-color: var(--hot); }
+select, textarea { width: 100%; font: 16px/1.6 inherit; font-size: 16px; font-family: inherit; min-height: 48px; padding: 10px 12px; background: var(--dark); color: #fff; border: 2px solid #8fa5ee; border-radius: 10px; margin: 6px 0 14px; } textarea { resize: vertical; max-width: 620px; display: block; }
+#msg { min-height: 1.5em; margin: 0; } .limit { background: var(--dark); border-radius: 12px; padding: 22px 20px; margin-bottom: 48px; } .limit p { margin: 0; }

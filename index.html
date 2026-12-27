@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; worker-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Konuşamayan ve tek bir hareketi olan kişiler için: ışık gezer, tek dokunuşla harf ve kelime seçilir, telefon sesli söyler.">
+<title>Tek Tuş Yeter</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<header>
+  <h1>Tek Tuş Yeter</h1>
+  <p>Konuşamayan ama tek bir hareketi olan biri için. Işık gezer, doğru yere gelince dokunur; telefon söyler.</p>
+</header>
+<main>
+  <section id="stage" aria-label="Konuşma panosu">
+    <div id="line"><p id="text" aria-live="polite"></p><p id="said" role="status"></p></div>
+    <div id="board"></div>
+    <div class="bar"><p id="hint"></p><button id="go" type="button">Başlat</button></div>
+  </section>
+
+  <section class="how">
+    <h2>Nasıl kullanılır?</h2>
+    <ol>
+      <li><b>Işık satırları gezer.</b> İstediğin satır yanınca dokun.</li>
+      <li><b>Işık o satırın içinde gezer.</b> İstediğin harf ya da kelime yanınca bir daha dokun.</li>
+      <li><b>“Söyle” sesli okur.</b> Basılı tutmak, yandaki kişiyi zille çağırır.</li>
+    </ol>
+    <p>Dokunuş ekranın herhangi bir yeri, klavyede herhangi bir tuş ya da tuş gibi davranan bir engelli erişim düğmesi olabilir. Yanlış satıra girersen bekle: ışık iki tur sonra kendiliğinden çıkar.</p>
+  </section>
+
+  <section class="set">
+    <h2>Yakını için ayarlar</h2>
+    <div class="cols">
+      <div>
+        <label for="speed">Işığın her adımı: <output id="speed-o"></output></label>
+        <input id="speed" type="range" min="400" max="4000" step="50">
+        <button id="cal" type="button">Hızı kişiye göre ölç</button>
+        <p id="cal-o" role="status">Pano beş kez yanar, her seferinde dokunulur. Uygun hız tepki süresinden hesaplanır.</p>
+      </div>
+      <div>
+        <label for="mode">Pano düzeni</label>
+        <select id="mode"><option value="tahmin">Tahminli: en hızlı, harflerin yeri değişir</option><option value="sabit">Sabit: sık harf önde, yerler hiç değişmez</option><option value="abc">Alfabetik: en yavaş, en tanıdık</option></select>
+        <label for="hold">Titreme süzgeci: <output id="hold-o"></output></label>
+        <input id="hold" type="range" min="0" max="800" step="50">
+        <p>Bundan kısa dokunuşlar sayılmaz.</p>
+      </div>
+      <div>
+        <label class="ck"><input id="sound" type="checkbox"> Işık gezerken harfleri de fısılda (az gören için)</label>
+        <label class="ck"><input id="bell" type="checkbox"> 2 saniye basılı tutunca zil çal</label>
+        <label class="ck"><input id="learn" type="checkbox"> Söylenen cümleleri bu cihazda hatırla ve öğren</label>
+        <button id="forget" type="button">Öğrendiklerini sil</button>
+        <p id="voice" role="status"></p>
+      </div>
+    </div>
+    <label for="phrases">Hazır cümleler (her satıra bir tane, en çok 16)</label>
+    <textarea id="phrases" rows="10" maxlength="1500"></textarea>
+    <p id="msg" role="status"></p>
+  </section>
+
+  <section class="limit">
+    <h2>Buna güvenmeden önce</h2>
+    <p>Bu bir tıbbi cihaz, hasta çağrı sistemi ya da 112 yerine geçen bir araç değildir. Zil yalnızca bu cihazın hoparlöründen çalar; cihaz sessizdeyse, uykudaysa ya da şarjı bittiyse kimse duymaz. Acil durumda 112’yi arayın. Kişiye en uygun yöntem için bir dil ve konuşma terapistine danışın.</p>
+  </section>
+</main>
+<script src="src/corpus.js"></script>
+<script src="src/engine.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
